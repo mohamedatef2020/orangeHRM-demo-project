@@ -2,11 +2,11 @@ const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: 'https://opensource-demo.orangehrmlive.com/web/index.php/auth/',
+    baseUrl: 'https://www.telerik.com/support/demos',
     video: true,
     videosFolder: 'cypress/videos',
     viewportHeight: 900,
-    viewportWidth: 1200,
+    viewportWidth: 1400,
     watchForFileChanges: false,
     reporter: 'mochawesome',
     reporterOptions: {

@@ -1,33 +1,32 @@
 /// <reference types="cypress" />
 
 import { loginPage } from '../support/POMFiles/loginPage.js'
-import { recruitmentPage } from '../support/POMFiles/recruitmentPage';
-import { credentials } from '../support/dataFiles/credentials.js'
-import { testData } from '../support/dataFiles/testData'
 
-describe('Validate Recruitment filters', () => {
+describe('Validate signUp', () => {
   before(()=> {
-    cy.visit('/login');
-
-    loginPage.fillUserName(credentials.userName);
-    loginPage.fillPassword(credentials.password);
-    loginPage.clickLogin();
+    cy.visit('/');
   });
 
-  it('User should be able to filter the candidates based on the vacancy', () => {
-    recruitmentPage.clickRecruitmentMenuItem();
-    recruitmentPage.clickVacancyFilter();
-    recruitmentPage.selectVacancyOption(testData.Vacancy);
-    cy.intercept('GET', '**/recruitment/candidates?**').as('getCandidatesRequest');
+  it('User should be able to sign up for React UI', () => {
+    
+    loginPage.clickGetFreeTrial();
 
-    recruitmentPage.clickSubmit();
-    recruitmentPage.waitForLoadingSpinnerToFade();
+    loginPage.clickTryNowMenuForKendoUI();
+    loginPage.selectOption('UI For React');
 
-    cy.wait('@getCandidatesRequest').then(req => {
-      const recordsCount = req.response.body.data.length;
-      [...Array(recordsCount).keys()].forEach((index) => {
-        recruitmentPage.verifyCandidatePosition(index, testData.Vacancy);
-      });
-    });
+    loginPage.typeEmail('email@gmail.com');
+    loginPage.clickNext();
+
+    loginPage.fillPassword('Test24$$$');
+    loginPage.fillFirstName('Test');
+    loginPage.fillLastName('Test');
+    loginPage.fillCompany('Test');
+    loginPage.fillPhone('01010101010');
+    loginPage.typeCountryName('Egypt');
+    loginPage.selectSuggestedCountry('Egypt');
+    loginPage.clickBusinessNeedMenu();
+    loginPage.selectSuggestedBusinessNeed('Looking for a Testing Tool');
+
+    loginPage.clickCreateAccount();
   });
 });
